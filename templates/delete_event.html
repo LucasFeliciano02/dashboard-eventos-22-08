@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+  <h2>Excluir Evento</h2>
+  <p>Você tem certeza que deseja excluir o evento <strong>{{ event.nome }}</strong>?</p>
+  <p><em>{{ event.descricao }}</em></p>
+  <p><small>Data: {{ event.dataEvento.strftime('%d/%m/%Y') }}</small></p>
+
+  <form method="POST">
+    <button type="submit" class="btn btn-danger">Sim, excluir</button>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

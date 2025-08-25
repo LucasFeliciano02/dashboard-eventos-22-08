@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Editar Evento{% endblock %}
+
+{% block body %}
+<div class="container vh-100 d-flex justify-content-center align-items-center">
+  <div class="card p-4" style="width: 100%; max-width: 95%;">
+
+    <h2>Editar Evento</h2>
+    <hr>
+
+    <!-- mensagens flash (se seu base não renderiza) -->
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+      {% if msgs %}
+        {% for category, message in msgs %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+      {{ form.hidden_tag() }}
+
+      <div class="mb-3">
+        {{ form.nome.label(class="form-label") }}
+        {{ form.nome(class="form-control", placeholder="Evento...") }}
+        {% for err in form.nome.errors %}
+          <div class="text-danger small">{{ err }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="mb-3">
+        {{ form.data.label(class="form-label") }}
+        {{ form.data(class="form-control") }} {# Se for DateField, o WTForms renderiza como input date #}
+        {% for err in form.data.errors %}
+          <div class="text-danger small">{{ err }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="mb-3">
+        {{ form.descricao.label(class="form-label") }}
+        {{ form.descricao(class="form-control", placeholder="Descrição...") }}
+        {% for err in form.descricao.errors %}
+          <div class="text-danger small">{{ err }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="d-flex gap-2">
+        {{ form.submit(class="btn btn-primary") }}
+        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">Cancelar/Voltar</a>
+      </div>
+    </form>
+
+  </div>
+</div>
+{% endblock %}
